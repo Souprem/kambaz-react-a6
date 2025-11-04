@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kambaz Next.js Application
+
+A comprehensive web application built with Next.js, React, Redux, and Bootstrap, demonstrating state management, CRUD operations, and modern web development practices.
+
+## Assignment 4 (a4) - Maintaining State in React Applications
+
+This branch contains the implementation of Chapter 4 exercises including:
+
+### Lab 4 Exercises
+- **Event Handling**: ClickEvent, PassingDataOnEvent, PassingFunctions, EventObject
+- **State Management**: Counter, BooleanStateVariables, StringStateVariables, DateStateVariable, ObjectStateVariable, ArrayStateVariable
+- **Component Communication**: ParentStateComponent, ChildStateComponent
+- **Redux Examples**: HelloRedux, CounterRedux, AddRedux, TodoList with full Redux integration
+
+### Kambaz Application Features
+- **Dashboard**: Full CRUD operations for courses (Create, Read, Update, Delete)
+- **Courses**: Dynamic course navigation with Redux state management
+- **Modules**: Create, edit, and delete modules with inline editing
+- **Assignments**: Complete assignment management with editor
+- **Account**: Signin/Signout functionality with user profiles
+- **Enrollments**: Course enrollment management for students
+- **Grades**: View student grades
+
+## Technologies Used
+
+- **Next.js 16**: React framework with App Router
+- **React 19**: UI library
+- **Redux Toolkit**: State management
+- **TypeScript**: Type safety
+- **Bootstrap 5**: CSS framework
+- **React Bootstrap**: React components for Bootstrap
+- **React Icons**: Icon library
+- **UUID**: Unique ID generation
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18.18 or later
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <your-repo-url>
+cd kambaz-next-js
+
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+kambaz-next-js/
+├── app/
+│   ├── (Kambaz)/           # Kambaz application
+│   │   ├── Account/        # User authentication
+│   │   ├── Dashboard/      # Course dashboard
+│   │   ├── Courses/        # Course management
+│   │   │   └── [cid]/      # Dynamic course routes
+│   │   │       ├── Home/
+│   │   │       ├── Modules/
+│   │   │       ├── Assignments/
+│   │   │       └── Grades/
+│   │   ├── Database/       # Mock database
+│   │   ├── Enrollments/    # Enrollment management
+│   │   └── store.ts        # Redux store
+│   └── Labs/               # Lab exercises
+│       └── Lab4/           # Chapter 4 exercises
+│           ├── ReduxExamples/
+│           └── store.ts
+├── public/
+│   └── images/
+└── README.md
+```
 
-## Learn More
+## Features Implemented
 
-To learn more about Next.js, take a look at the following resources:
+### Lab 4 - State Management
+- ✅ Event handling with various patterns
+- ✅ Component state with useState hook
+- ✅ Application state with Redux
+- ✅ Redux Toolkit integration
+- ✅ Todo list with Redux
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Kambaz Application
+- ✅ Course CRUD operations with Redux
+- ✅ Module CRUD operations with Redux
+- ✅ Assignment CRUD operations with Redux
+- ✅ User authentication and profiles
+- ✅ Enrollment management
+- ✅ Grade viewing
+- ✅ Dynamic routing
+- ✅ State persistence across navigation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Test Users
 
-## Deploy on Vercel
+- **Student**: alice / alice123
+- **Faculty**: bob / bob123  
+- **Admin**: admin / admin123
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Deploy to Vercel
+
+1. Push your code to GitHub
+2. Import the project in Vercel
+3. Configure environment variables if needed
+4. Deploy
+
+### Branch Deployments
+
+To enable branch deployments in Vercel:
+1. Go to your project settings in Vercel
+2. Navigate to Git → Branch Deployments
+3. Select "All" to deploy all branches
+
+The a4 branch will be available at: `https://your-project-name-a4.vercel.app`
+
+## Student Information
+
+- **Name**: Joel Brook
+- **Section**: 01
+
+## Links
+
+- **Live Application**: [Vercel Deployment URL]
+- **GitHub Repository**: [Repository URL]
+- **Lab Exercises**: /Labs
+- **Kambaz Dashboard**: /Dashboard
+
+## License
+
+This project is created for educational purposes as part of the Web Development course.
