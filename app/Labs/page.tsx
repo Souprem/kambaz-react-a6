@@ -41,7 +41,7 @@ export default function Labs() {
               <ListGroup.Item 
                 action 
                 as="a" 
-                href="https://github.com/yourusername/kambaz-next-js" 
+                href="https://github.com/souprem/kambaz-next-js" 
                 target="_blank"
                 rel="noopener noreferrer"
                 id="wd-github"
