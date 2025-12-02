@@ -5,13 +5,16 @@ import { useSelector, useDispatch } from "react-redux";
 import { setCurrentUser } from "../reducer";
 import { RootState } from "../../store";
 import { Button, FormControl, Container, Card } from "react-bootstrap";
+import * as client from "../client";
 
 export default function Profile() {
   const [profile, setProfile] = useState<any>({});
   const dispatch = useDispatch();
   const router = useRouter();
-  const { currentUser } = useSelector((state: RootState) => state.accountReducer);
-  
+  const { currentUser } = useSelector(
+    (state: RootState) => state.accountReducer
+  );
+
   const fetchProfile = () => {
     if (!currentUser) {
       router.push("/Account/Signin");
@@ -19,19 +22,25 @@ export default function Profile() {
     }
     setProfile(currentUser);
   };
-  
-  const signout = () => {
+
+  const updateProfile = async () => {
+    const updatedProfile = await client.updateUser(profile);
+    dispatch(setCurrentUser(updatedProfile));
+  };
+
+  const signout = async () => {
+    await client.signout();
     dispatch(setCurrentUser(null));
     router.push("/Account/Signin");
   };
-  
+
   useEffect(() => {
     fetchProfile();
   }, []);
 
   return (
     <Container className="mt-5">
-      <Card style={{maxWidth: "500px", margin: "0 auto"}}>
+      <Card style={{ maxWidth: "500px", margin: "0 auto" }}>
         <Card.Body>
           <h3>Profile</h3>
           {profile && (
@@ -105,8 +114,14 @@ export default function Profile() {
                 <option value="STUDENT">Student</option>
               </select>
               <Button
+                onClick={updateProfile}
+                className="btn btn-primary w-100 mb-2"
+              >
+                Update
+              </Button>
+              <Button
                 onClick={signout}
-                className="w-100 mb-2"
+                className="w-100 mb-2 btn btn-danger"
                 id="wd-signout-btn"
               >
                 Sign out
@@ -118,4 +133,3 @@ export default function Profile() {
     </Container>
   );
 }
-

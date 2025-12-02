@@ -27,6 +27,7 @@ export default function CoursesLayout({ children }: { children: ReactNode }) {
               <Link href={`/Courses/${cid}/Modules`} className="list-group-item border border-0">Modules</Link>
               <Link href={`/Courses/${cid}/Assignments`} className="list-group-item border border-0">Assignments</Link>
               <Link href={`/Courses/${cid}/Grades`} className="list-group-item border border-0">Grades</Link>
+              <Link href={`/Courses/${cid}/People`} className="list-group-item border border-0">People</Link>
             </ul>
           </div>
         )}

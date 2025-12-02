@@ -22,6 +22,9 @@ export default function Labs() {
               <ListGroup.Item action as={Link} href="/Labs/Lab4">
                 <strong>Lab 4:</strong> Maintaining State in React Applications
               </ListGroup.Item>
+              <ListGroup.Item action as={Link} href="/Labs/Lab5">
+                <strong>Lab 5:</strong> Implementing RESTful Web APIs with Express.js
+              </ListGroup.Item>
             </ListGroup>
           </div>
 

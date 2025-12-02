@@ -4,34 +4,33 @@ import { useRouter } from "next/navigation";
 import { setCurrentUser } from "../reducer";
 import { useDispatch } from "react-redux";
 import { useState } from "react";
-import * as db from "../../Database";
 import { FormControl, Button, Container, Card } from "react-bootstrap";
+import * as client from "../client";
 
 export default function Signin() {
   const [credentials, setCredentials] = useState<any>({});
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const router = useRouter();
-  
-  const signin = () => {
-    const user = db.users.find(
-      (u: any) =>
-        u.username === credentials.username &&
-        u.password === credentials.password
-    );
-    if (user) {
+
+  const signin = async () => {
+    try {
+      const user = await client.signin(credentials);
+      if (!user) return;
       dispatch(setCurrentUser(user));
       router.push("/Dashboard");
-    } else {
-      alert("Invalid credentials");
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Invalid credentials");
     }
   };
 
   return (
     <Container className="mt-5">
-      <Card style={{maxWidth: "400px", margin: "0 auto"}}>
+      <Card style={{ maxWidth: "400px", margin: "0 auto" }}>
         <Card.Body>
           <h1>Sign In</h1>
-          <FormControl 
+          {error && <div className="alert alert-danger">{error}</div>}
+          <FormControl
             id="wd-username"
             placeholder="Username"
             className="mb-3"
@@ -48,14 +47,14 @@ export default function Signin() {
               setCredentials({ ...credentials, password: e.target.value })
             }
           />
-          <Button
-            onClick={signin}
-            id="wd-signin-btn"
-            className="w-100 mb-2"
-          >
+          <Button onClick={signin} id="wd-signin-btn" className="w-100 mb-2">
             Sign in
           </Button>
-          <Link href="/Account/Signup" className="btn btn-secondary w-100" id="wd-signup-link">
+          <Link
+            href="/Account/Signup"
+            className="btn btn-secondary w-100"
+            id="wd-signup-link"
+          >
             Sign up
           </Link>
         </Card.Body>
@@ -71,4 +70,3 @@ export default function Signin() {
     </Container>
   );
 }
-
