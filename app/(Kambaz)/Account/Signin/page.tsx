@@ -20,7 +20,8 @@ export default function Signin() {
       dispatch(setCurrentUser(user));
       router.push("/Dashboard");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Invalid credentials");
+      const errorMessage = err.response?.data?.message || err.message || "Invalid credentials";
+      setError(errorMessage);
     }
   };
 
