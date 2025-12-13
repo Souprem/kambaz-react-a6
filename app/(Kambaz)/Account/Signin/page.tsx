@@ -61,6 +61,10 @@ export default function Signin() {
         </Card.Body>
       </Card>
       <div className="mt-3 text-center">
+        <p>Debug Info:</p>
+        <pre className="text-danger">
+          API: {process.env.NEXT_PUBLIC_HTTP_SERVER || "Undefined"}
+        </pre>
         <p>Test Users:</p>
         <ul className="list-unstyled">
           <li>alice / alice123 (Student)</li>
