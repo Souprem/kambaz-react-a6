@@ -5,13 +5,14 @@ import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../../../store";
 import { addAssignment, updateAssignment } from "../reducer";
 import { Button, FormControl, Form } from "react-bootstrap";
+import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams();
   const router = useRouter();
   const { assignments } = useSelector((state: RootState) => state.assignmentsReducer);
   const dispatch = useDispatch();
-  
+
   const [assignment, setAssignment] = useState({
     title: "",
     description: "",
@@ -31,10 +32,12 @@ export default function AssignmentEditor() {
     }
   }, [aid, assignments]);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (aid === "new") {
-      dispatch(addAssignment(assignment));
+      const newAssignment = await client.createAssignment(cid as string, assignment);
+      dispatch(addAssignment(newAssignment));
     } else {
+      await client.updateAssignment(cid as string, { ...assignment, _id: aid });
       dispatch(updateAssignment({ ...assignment, _id: aid }));
     }
     router.push(`/Courses/${cid}/Assignments`);
@@ -47,7 +50,7 @@ export default function AssignmentEditor() {
   return (
     <div id="wd-assignment-editor">
       <h3>{aid === "new" ? "New Assignment" : "Edit Assignment"}</h3>
-      
+
       <Form>
         <Form.Group className="mb-3">
           <Form.Label>Assignment Name</Form.Label>
